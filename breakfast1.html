@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="bf1.css"> 
+    <title>Breakfast Recommendations</title>
+</head>
+<body>
+    <section class="receipes">
+        <h2>Breakfast Recipes</h2>
+        <div class="receipe-section">
+            <div class="receipe-card" data-meal="Idli">
+                <img src="https://www.healthkart.com/connect/wp-content/uploads/2022/08/300x200_thumbnail_HK-Idli.png" alt="Idli">
+                <h2>Idli</h2>
+            </div>
+            <div class="receipe-card" data-meal="Dosa">
+                <img src="https://tasteblends.ca/wp-content/uploads/2021/09/masala-Dosa-600x600.jpg" alt="Dosa">
+                <h2>Dosa</h2>
+            </div>
+            <div class="receipe-card" data-meal="Appam">
+                <img src="https://img.freepik.com/premium-photo/appam-velliappam-kallappam-paalappam-tasty-delicious-breakfast-item-south-india_527904-2811.jpg" alt="Appam">
+                <h2>Appam</h2>
+            </div>
+            <div class="receipe-card" data-meal="Poori">
+                <img src="https://www.boldsky.com/img/2017/08/600x700-28-1503922229.jpg" alt="Poori">
+                <h2>Poori</h2>
+            </div>
+            <div class="receipe-card" data-meal="Upma">
+                <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2009/08/upma-recipe-2.jpg" alt="Upma">
+                <h2>Upma</h2>
+            </div>
+            <div class="receipe-card" data-meal="Pongal">
+                <img src="https://tse2.mm.bing.net/th?id=OIP.ff3K8IggGGjjcMM0kzj01QAAAA&pid=Api&P=0&h=180" alt="Pongal">
+                <h2>Pongal</h2>
+            </div>
+            <div class="receipe-card" data-meal="Chappathi">
+                <img src="https://img.freepik.com/premium-photo/indian-traditional-cuisine-chapati-also-known-as-roti-fulka-paratha-indian-bread-flatbread-whole-wheat-flat-bread-chapathi-wheaten-flat-bread-chapatti-chappathi-kulcha-isolated-background_759447-1567.jpg" alt="Chappathi">
+                <h2>Chappathi</h2>
+            </div>
+            <div class="receipe-card" data-meal="Idiyappam">
+                <img src="https://rakskitchen.net/wp-content/uploads/2021/09/idiyappam-nool-puttu.jpg" alt="idiyappam">
+                <h2>Idiyappam</h2>
+            </div>
+        </div>
+    </section>
+    <section class="receipes" id="recommended-meals">
+        <h2>Recommended Dishes</h2>
+        <div class="receipe-section" id="recommendation-list">
+        </div>
+    </section>
+
+    <script>
+        
+        const mealRecommendations = {
+            "Idli": [
+                { name: "Vada", image: "https://mmmercantile.com/images/main-slider/mm-vada.png" },
+                { name: "Fish Gravy", image:"https://i0.wp.com/kalimirchbysmita.com/wp-content/uploads/2015/11/Kerala-Fried-Fish-Curry-02.jpg" },
+                { name: "chutney", image:"https://moorlandseater.com/wp-content/uploads/2017/10/1xDSC03358.jpg" }
+            ],
+            "Dosa": [
+                { name: "Chutney", image: "https://moorlandseater.com/wp-content/uploads/2017/10/1xDSC03358.jpg"},
+                { name: "Vada Curry", image: "https://i.ytimg.com/vi/ih3CO5a3U88/maxresdefault.jpg" },
+                { name: "chicken gravy", image: "https://www.licious.in/blog/wp-content/uploads/2022/04/shutterstock_1498639676-min.jpg" }
+                
+            ],
+            "Appam": [
+                { name: "Kadala Curry", image: "https://1.bp.blogspot.com/-mEb5IBdxnPg/WV2moplZlgI/AAAAAAAARnQ/zryUpJCSQLUx0OHpr0DGd2ZT_IB16CNLwCLcBGAs/s1600/Kadalai%2BCurry.jpg" },
+                { name: "Chutney", image: "https://www.kannammacooks.com/wp-content/uploads/white-coconut-chutney-recipe-3.jpg" },
+                { name: "Vegetable Stew", image: "https://yupitsvegan.com/wp-content/uploads/2020/05/hearty-vegetable-stew-1-683x1024.jpg" }
+
+            ],
+            "Poori": [
+                { name: "Chana Masala", image: "https://www.sharethespice.com/wp-content/uploads/2022/07/Chana-Masala-Featured.jpg" },
+                { name: "Aloo Sabzi", image: "https://www.archanaskitchen.com/images/archanaskitchen/0-Archanas-Kitchen-Recipes/2020/Aloo_Methi_Sabzi_recipe_17_1600.jpg" },
+                { name: "Veg Kuruma", image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/veg-kurma-vegetable-korma.jpg" }
+            ],
+            "Upma": [
+                { name: "Chutney", image: "https://www.kannammacooks.com/wp-content/uploads/white-coconut-chutney-recipe-3.jpg" },
+                { name: "Sambar", image: "https://www.cookclickndevour.com/wp-content/uploads/2017/02/instant-sambar-recipe-a-1.jpg" },
+                { name: "Garlic Podi", image: "https://www.jeyashriskitchen.com/wp-content/uploads/2019/02/garlic-podi.jpg" }
+            ],
+            "Pongal": [
+                { name: "Chutney", image: "https://www.kannammacooks.com/wp-content/uploads/white-coconut-chutney-recipe-3.jpg" },
+                { name: "Sambar", image: "https://www.cookclickndevour.com/wp-content/uploads/2017/02/instant-sambar-recipe-a-1.jpg" },
+                { name: "vada", image: "https://mmmercantile.com/images/main-slider/mm-vada.png" }
+            ],
+            "Chappathi": [
+                { name: "Channa Masala", image: "https://www.sharethespice.com/wp-content/uploads/2022/07/Chana-Masala-Featured.jpg" },
+                { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+                { name: "Mushroom Gravy", image: "https://mayihavethatrecipe.com/wp-content/uploads/2018/11/Vegan-Mushroom-Gravy-2.jpg" }
+            ],
+            "Idiyappam": [
+                { name: "Curry", image: "https://1.bp.blogspot.com/-mEb5IBdxnPg/WV2moplZlgI/AAAAAAAARnQ/zryUpJCSQLUx0OHpr0DGd2ZT_IB16CNLwCLcBGAs/s1600/Kadalai%2BCurry.jpg" },
+                { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+                { name: "Sothi", image: "http://farm8.staticflickr.com/7021/6464899695_476d99b30b_z.jpg" }
+            ],
+        };
+        function displayRecommendedMeals(selectedMeal) {
+            const recommendationList = document.getElementById('recommendation-list');
+            recommendationList.innerHTML = ''; 
+
+            const recommendedMeals = mealRecommendations[selectedMeal] || [];
+            recommendedMeals.forEach(meal => {
+                const mealCard = `
+                    <div class="receipe-card">
+                        <img src="${meal.image}" alt="${meal.name}">
+                        <h2>${meal.name}</h2>
+                    </div>
+                `;
+                recommendationList.innerHTML += mealCard;
+            });
+
+            if (recommendedMeals.length === 0) {
+                recommendationList.innerHTML = `<p>No recommendations available.</p>`;
+            }
+        }
+
+        document.querySelectorAll('.receipe-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const selectedMeal = this.getAttribute('data-meal');
+                displayRecommendedMeals(selectedMeal);
+            });
+        });
+    </script>
+</body>
+</html>

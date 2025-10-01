@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinner Recommendations</title>
+    <link rel="stylesheet" href="d1.css"> 
+</head>
+<body>
+
+    <!-- Dinner Section -->
+    <section class="receipes">
+        <h2>Dinner</h2>
+        <div class="receipe-section">
+            <div class="receipe-card" data-meal="Parotta">
+                <img src="https://farm9.staticflickr.com/8628/16023206193_a6fd1310de_o.jpg" alt="Parotta">
+                <h2>Parotta</h2>
+            </div>
+            <div class="receipe-card" data-meal="Noodles">
+                <img src="https://www.marionskitchen.com/wp-content/uploads/2022/11/Sichuan-Chilli-Chicken-Noodles-02.jpg" alt="Noodles">
+                <h2>Noodles</h2>
+            </div>
+            <div class="receipe-card" data-meal="Pasta">
+                <img src="https://www.licious.in/blog/wp-content/uploads/2020/12/Chicken-White-sauce-pasta-600x600.jpg" alt="Pasta">
+                <h2>Pasta</h2>
+            </div>
+            <div class="receipe-card" data-meal="Naan">
+                <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2022/12/garlic-naan-3.jpg" alt="Naan">
+                <h2>Naan</h2>
+            </div>
+            <div class="receipe-card" data-meal="Pav Bhajji">
+                <img src="https://i0.wp.com/mayakitchenette.com/wp-content/uploads/2023/01/Pav-Bhaji-Recipe-2.jpg?fit=600%2C900&ssl=1&is-pending-load=1" alt="Pav Bhajji">
+                <h2>Pav Bhajji</h2>
+            </div>
+            <div class="receipe-card" data-meal="Chappathi">
+                <img src="https://img.freepik.com/premium-photo/indian-traditional-cuisine-chapati-also-known-as-roti-fulka-paratha-indian-bread-flatbread-whole-wheat-flat-bread-chapathi-wheaten-flat-bread-chapatti-chappathi-kulcha-isolated-background_759447-1567.jpg" alt="Chappathi">
+                <h2>Chappathi</h2>
+            </div>
+            <div class="receipe-card" data-meal="Fried Rice">
+                <img src="https://static1.s123-cdn-static-a.com/uploads/7084115/800_63f70461a2f28.jpg" alt="Fried Rice">
+                <h2>Fried Rice</h2>
+            </div>
+            <div class="receipe-card" data-meal="Dosa">
+                <img src="https://tasteblends.ca/wp-content/uploads/2021/09/masala-Dosa-600x600.jpg" alt="Dosa">
+                <h2>Dosa</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation Section -->
+    <section class="receipes" id="recommended-meals">
+        <h2>Recommended Dishes</h2>
+        <div class="receipe-section" id="recommendation-list"></div>
+    </section>
+
+    <script>
+        // Dinner meal recommendations data
+        const dinnerMealRecommendations = {
+            "Parotta": [
+                { name: "Salna", image: "https://2.bp.blogspot.com/-wbP1pX09Uu0/XCYiYFBMCjI/AAAAAAAA4z8/3Fq7s7SDNMYaoezmNxbKdwwc-6szM-JBQCLcBGAs/s1600/Plain-salna-recipe.jpg" },
+                { name: "Onion Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+                { name: "Mutton curry", image: "https://uploads-ssl.webflow.com/6305f7d600c9842969920a58/63ec99466497d41831454344_eCVSXogSApXQscf9GqoBYqpPFKCCQvv7XZXPAaS8NGg.png" },
+            ],
+            "Noodles": [
+                { name: "Chili Sauce", image: "https://savoryspin.com/wp-content/uploads/2020/04/Sweet-chili-sauce.jpg" },
+                { name: "Spring Rolls", image: "https://1.bp.blogspot.com/-T5Y6iKGLc70/XykB0rfRLqI/AAAAAAAAAMs/j33RfFFyMkcRp15yyvtLq1cEHj0-RsuqQCNcBGAsYHQ/s2048/food-3228057.jpg" },
+                { name: "Soya sauce", image: "https://thejapanstore.us/wp-content/uploads/2021/12/shutterstock_302435036-1-1024x683.jpg" }
+
+            ],
+            "Pasta": [
+                { name: "Garlic Bread", image: "https://www.ambitiouskitchen.com/wp-content/uploads/2023/02/Garlic-Bread-4.jpg" },
+                { name: "Salad", image: "https://simple-veganista.com/wp-content/uploads/2012/09/healthy-chopped-vegetable-salad-recipe-3.jpg" },
+                { name: "Soya sauce", image: "https://thejapanstore.us/wp-content/uploads/2021/12/shutterstock_302435036-1-1024x683.jpg" }
+            ],
+            "Naan": [
+                { name: "Paneer Butter Masala", image: "https://platetopalateblog.com/wp-content/uploads/2020/07/20200506_131905-768x1024.jpg" },
+                { name: "Dal Makhani", image: "https://droolingfoodies.com/wp-content/uploads/2022/08/Vegan-Dal-Makhani-Square-2.jpg" },
+                { name: "Soya sauce", image: "https://thejapanstore.us/wp-content/uploads/2021/12/shutterstock_302435036-1-1024x683.jpg" }
+            ],
+            "Pav Bhajji": [
+                { name: "Onion Salad", image: "https://www.flavourstreat.com/wp-content/uploads/2022/06/indian-onion-salad-recipe-001.jpg" },
+                { name: "Lemon Wedges", image: "https://images.fineartamerica.com/images-medium-large-5/2-lemon-wedges-on-white-background-colin-and-linda-mckie.jpg" },
+                { name: "Masala", image: "https://www.recipemasters.in/wp-content/uploads/2015/06/Pav-Bhaji.jpeg" }
+            ],
+            "Chappathi": [
+            { name: "Channa Masala", image: "https://www.sharethespice.com/wp-content/uploads/2022/07/Chana-Masala-Featured.jpg" },
+            { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+            { name: "Mushroom Gravy", image: "https://mayihavethatrecipe.com/wp-content/uploads/2018/11/Vegan-Mushroom-Gravy-2.jpg" }
+            ],
+            "Fried Rice": [
+            { name: "Mutton Curry", image: "https://uploads-ssl.webflow.com/6305f7d600c9842969920a58/63ec99466497d41831454344_eCVSXogSApXQscf9GqoBYqpPFKCCQvv7XZXPAaS8NGg.png" },
+            { name: "Egg Masala", image: "https://www.whiskaffair.com/wp-content/uploads/2018/10/Egg-Masala-2-1.jpg" },
+            { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" }
+        ],
+        
+            "Dosa": [
+            { name: "Chutney", image: "https://moorlandseater.com/wp-content/uploads/2017/10/1xDSC03358.jpg"},
+            { name: "Vada Curry", image: "https://i.ytimg.com/vi/ih3CO5a3U88/maxresdefault.jpg" },
+            { name: "chicken gravy", image: "https://www.licious.in/blog/wp-content/uploads/2022/04/shutterstock_1498639676-min.jpg" }
+            ]
+        };
+
+        function displayRecommendedMeals(selectedMeal) {
+            const recommendationList = document.getElementById('recommendation-list');
+            recommendationList.innerHTML = ''; 
+
+            const recommendedMeals = dinnerMealRecommendations[selectedMeal] || [];
+            recommendedMeals.forEach(meal => {
+                const mealCard = `
+                    <div class="receipe-card">
+                        <img src="${meal.image}" alt="${meal.name}">
+                        <h2>${meal.name}</h2>
+                    </div>
+                `;
+                recommendationList.innerHTML += mealCard;
+            });
+
+            if (recommendedMeals.length === 0) {
+                recommendationList.innerHTML = `<p>No recommendations available.</p>`;
+            }
+        }
+
+        document.querySelectorAll('.receipe-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const selectedMeal = this.getAttribute('data-meal');
+                displayRecommendedMeals(selectedMeal);
+            });
+        });
+    </script>
+</body>
+</html>

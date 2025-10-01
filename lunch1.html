@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="lu1.css"> 
+    <title>Lunch Recommendations</title>
+</head>
+<body>
+    <!-- Lunch Section -->
+    <section class="receipes">
+        <h2>Lunch</h2>
+        <div class="receipe-section">
+            <div class="receipe-card" data-meal="Biryani">
+                <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg" alt="Biryani">
+                <h2>Biryani</h2>
+            </div>
+            <div class="receipe-card" data-meal="Full Meals">
+                <img src="https://4.bp.blogspot.com/-GKB_aWxxYJg/U0kdK_LG6LI/AAAAAAAAd9Y/fMYq6z7esgM/s1600/south-indian-lunch.jpg" alt="Full Meals">
+                <h2>Full Meals</h2>
+            </div>
+            <div class="receipe-card" data-meal="Pulao">
+                <img src="http://hindi.boldsky.com/img/2015/01/26-1422256361-23-peaspulao.jpg" alt="Pulao">
+                <h2>Pulao</h2>
+            </div>
+            <div class="receipe-card" data-meal="Chicken Rice">
+                <img src="https://i.pinimg.com/originals/e8/b4/61/e8b4612954b565f92921cd6710024432.jpg" alt="Chicken Rice">
+                <h2>Chicken Rice</h2>
+            </div>
+            <div class="receipe-card" data-meal="Curd Rice">
+                <img src="http://cdn1.foodviva.com/static-content/food-images/south-indian-recipes/curd-rice-recipe/curd-rice-recipe.jpg" alt="Curd Rice">
+                <h2>Curd Rice</h2>
+            </div>
+            <div class="receipe-card" data-meal="Fish Meals">
+                <img src="https://www.licious.in/blog/wp-content/uploads/2022/03/shutterstock_1891229335-min.jpg" alt="Fish Meals">
+                <h2>Fish Meals</h2>
+            </div>
+            <div class="receipe-card" data-meal="Ghee Rice">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.K-aUKUonejBd37Q423U1oAHaE0&pid=Api&P=0&h=180" alt="Ghee Rice">
+                <h2>Ghee Rice</h2>
+            </div>
+            <div class="receipe-card" data-meal="Variety Rice">
+                <img src="https://rakskitchen.net/wp-content/uploads/2014/05/vaangi-baath.jpg" alt="Variety Rice">
+                <h2>Variety Rice</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation Section -->
+    <section class="receipes" id="recommended-meals">
+        <h2>Recommended Dishes</h2>
+        <div class="receipe-section" id="recommendation-list">
+        </div>
+    </section>
+
+    <script>
+        // Lunch meal recommendations data
+        const lunchMealRecommendations = {
+            "Biryani": [
+                { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+                { name: "Salad", image: "https://simple-veganista.com/wp-content/uploads/2012/09/healthy-chopped-vegetable-salad-recipe-3.jpg" },
+                { name: "Papad", image: "https://cdn.tasteatlas.com/images/dishes/f86e018df51d4e798740b8c82406bcd8.jpg" }
+            ],
+            "Full Meals": [
+                { name: "Sambar", image: "https://www.cookclickndevour.com/wp-content/uploads/2017/02/instant-sambar-recipe-a-1.jpg" },
+                { name: "Rasam", image: "https://vismaifood.com/storage/app/uploads/public/d94/372/706/thumb__700_0_0_0_auto.jpg" },
+                { name: "Curd", image: "https://www.netmeds.com/images/cms/wysiwyg/blog/Post/Curd_rice_898.jpg" }
+            ],
+            "Pulao": [
+                { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+                { name: "Pickle", image: "https://blissfulbitesbytay.com/wp-content/uploads/2021/05/instant-mango-pickle-Featured-image-scaled.jpg" },
+                { name: "Papad", image: "https://cdn.tasteatlas.com/images/dishes/f86e018df51d4e798740b8c82406bcd8.jpg" }
+            ],
+            "Chicken Rice": [
+                { name: "Chilli Sauce", image: "https://savoryspin.com/wp-content/uploads/2020/04/Sweet-chili-sauce.jpg" },
+                { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" },
+                { name: "Salad", image: "https://simple-veganista.com/wp-content/uploads/2012/09/healthy-chopped-vegetable-salad-recipe-3.jpg" }
+            ],
+            "Curd Rice": [
+                { name: "Pickle", image: "https://blissfulbitesbytay.com/wp-content/uploads/2021/05/instant-mango-pickle-Featured-image-scaled.jpg" },
+                { name: "Potato Fry", image: "https://www.cookingcarnival.com/wp-content/uploads/2018/01/IMG_7321ps.jpg" },
+                { name: "Papad", image: "https://cdn.tasteatlas.com/images/dishes/f86e018df51d4e798740b8c82406bcd8.jpg" }
+            ],
+            "Fish Meals": [
+                { name: "Fish Fry", image: "https://i.pinimg.com/originals/15/39/b4/1539b4bf83a52c3b9d70f8f4ff01962e.jpg" },
+                { name: "Rasam", image: "https://www.archanaskitchen.com/images/archanaskitchen/0-Archanas-Kitchen-Recipes/2018/Thakkali_Rasam_Recipe_Tomato_Rasam-6.jpg" },
+                { name: "Curd", image: "https://www.netmeds.com/images/cms/wysiwyg/blog/Post/Curd_rice_898.jpg" }
+            ],
+            "Ghee Rice": [
+                { name: "Mutton Curry", image: "https://uploads-ssl.webflow.com/6305f7d600c9842969920a58/63ec99466497d41831454344_eCVSXogSApXQscf9GqoBYqpPFKCCQvv7XZXPAaS8NGg.png" },
+                { name: "Egg Masala", image: "https://www.whiskaffair.com/wp-content/uploads/2018/10/Egg-Masala-2-1.jpg" },
+                { name: "Raita", image: "https://myfoodstory.com/wp-content/uploads/2018/08/Indian-Raita-How-to-make-it-3.jpg" }
+            ],
+            "Variety Rice": [
+                { name: "Potato Fry", image: "https://www.cookingcarnival.com/wp-content/uploads/2018/01/IMG_7321ps.jpg" },
+                { name: "Pickle", image: "https://blissfulbitesbytay.com/wp-content/uploads/2021/05/instant-mango-pickle-Featured-image-scaled.jpg" },
+                { name: "Papad", image: "https://cdn.tasteatlas.com/images/dishes/f86e018df51d4e798740b8c82406bcd8.jpg" }
+            ]
+        };
+
+        function displayRecommendedMeals(selectedMeal) {
+            const recommendationList = document.getElementById('recommendation-list');
+            recommendationList.innerHTML = ''; 
+
+            const recommendedMeals = lunchMealRecommendations[selectedMeal] || [];
+            recommendedMeals.forEach(meal => {
+                const mealCard = `
+                    <div class="receipe-card">
+                        <img src="${meal.image}" alt="${meal.name}">
+                        <h2>${meal.name}</h2>
+                    </div>
+                `;
+                recommendationList.innerHTML += mealCard;
+            });
+
+            if (recommendedMeals.length === 0) {
+                recommendationList.innerHTML = `<p>No recommendations available.</p>`;
+            }
+        }
+
+        document.querySelectorAll('.receipe-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const selectedMeal = this.getAttribute('data-meal');
+                displayRecommendedMeals(selectedMeal);
+            });
+        });
+    </script>
+</body>
+</html>

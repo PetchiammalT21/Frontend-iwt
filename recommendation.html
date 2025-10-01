@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="fp1.css">
+</head>
+<body>
+    <div class="main">
+        <div class="receipe">
+            <nav class="navbar">
+                <img class="logo" src="https://tse4.mm.bing.net/th?id=OIP.WqGchqlJGViUA0Apf4V2fQHaFs&pid=Api&P=0&h=180" alt="Logo">
+            </nav>
+            <div class="center">
+                <h1><b>Welcome to Meal Sharing</b></h1>
+                <br>
+                <a href="file:///C:/Users/petch/OneDrive/Desktop/iwt/p.html">
+                    <button>Login</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Section for Recommendations -->
+    <section class="receipes" id="recommended-meals">
+        <h2>Recommended Meals</h2>
+        <div class="receipe-section" id="recommendation-list">
+            <!-- Recommended meals will be inserted here dynamically -->
+        </div>
+    </section>
+
+    <!-- Existing Lunch and Dinner sections go here -->
+
+    <script>
+        // Sample meal data
+        const meals = [
+            { name: "Biryani", type: "lunch", ingredients: ["rice", "chicken"], tags: ["spicy"] },
+            { name: "Full Meals", type: "lunch", ingredients: ["lentils", "rice", "vegetables"], tags: ["vegetarian"] },
+            { name: "Parotta", type: "dinner", ingredients: ["flour", "oil"], tags: ["vegetarian"] },
+            { name: "Noodles", type: "dinner", ingredients: ["noodles", "chicken", "vegetables"], tags: ["quick"] },
+            { name: "Pasta", type: "dinner", ingredients: ["pasta", "cheese"], tags: ["vegetarian"] },
+            { name: "Curd Rice", type: "lunch", ingredients: ["rice", "yogurt"], tags: ["cooling", "vegetarian"] }
+        ];
+
+        // Example user preferences
+        const userPreferences = {
+            favoriteIngredients: ["chicken", "rice"],
+            dislikedIngredients: ["oil"],
+            preferredMealType: "lunch"
+        };
+
+        // Function to recommend meals based on user preferences
+        function recommendMeals(meals, userPreferences) {
+            return meals
+                .filter(meal =>
+                    // Include meals that contain at least one favorite ingredient
+                    meal.ingredients.some(ingredient => userPreferences.favoriteIngredients.includes(ingredient)) &&
+                    // Exclude meals that contain any disliked ingredient
+                    !meal.ingredients.some(ingredient => userPreferences.dislikedIngredients.includes(ingredient)) &&
+                    // Match the preferred meal type (e.g., lunch or dinner)
+                    meal.type === userPreferences.preferredMealType
+                );
+        }
+
+        // Function to display recommended meals on the page
+        function displayRecommendedMeals(recommendedMeals) {
+            const recommendationList = document.getElementById('recommendation-list');
+            recommendationList.innerHTML = ''; // Clear existing recommendations
+
+            recommendedMeals.forEach(meal => {
+                const mealCard = `
+                    <div class="receipe-card">
+                        <h2>${meal.name}</h2>
+                        <p>Type: ${meal.type}</p>
+                        <p>Ingredients: ${meal.ingredients.join(', ')}</p>
+                    </div>
+                `;
+                recommendationList.innerHTML += mealCard;
+            });
+        }
+
+        // Generate and display recommendations based on user preferences
+        const recommendedMeals = recommendMeals(meals, userPreferences);
+        displayRecommendedMeals(recommendedMeals);
+    </script>
+</body>
+</html>
